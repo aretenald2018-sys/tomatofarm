@@ -6,7 +6,7 @@
 // ================================================================
 
 import { showToast } from '../ui/toast.js';
-import { confirmAction } from '../utils/confirm-modal.js';
+import { confirmAction, promptInput, chooseAction } from '../utils/confirm-modal.js';
 import { guildPickerState } from './guild-picker.js';
 
 let _guildModalGuilds = []; // [{name, status:'member'|'pending'}]
@@ -162,7 +162,7 @@ export async function toggleGuildMembers(guildName) {
 
 // 길드장 위임
 export async function transferLeadership(guildName, targetId, targetName) {
-  const _ok = await (confirmAction({ title: '길드장 위임', message: `${targetName}님에게 길드장을 위임하시겠습니까?\n위임 후에는 되돌릴 수 없습니다.`, destructive: true, longPress: 2000 }) ?? Promise.resolve(confirm(`${targetName}님에게 길드장을 위임하시겠습니까?`)));
+  const _ok = await confirmAction({ title: '길드장 위임', message: `${targetName}님에게 길드장을 위임하시겠습니까?\n위임 후에는 되돌릴 수 없습니다.`, destructive: true, longPress: 2000 });
   if (!_ok) return;
   const { transferGuildLeadership } = await import('../data.js');
   const ok = await transferGuildLeadership(guildName, targetId);
@@ -182,7 +182,7 @@ export async function transferLeadership(guildName, targetId, targetName) {
 
 // 길드원 강퇴
 export async function kickMember(guildName, targetId, targetName) {
-  const _ok2 = await (confirmAction({ title: '길드원 강퇴', message: `정말 ${targetName}님을 강퇴하시겠습니까?`, destructive: true, longPress: 2000 }) ?? Promise.resolve(confirm(`정말 ${targetName}님을 강퇴하시겠습니까?`)));
+  const _ok2 = await confirmAction({ title: '길드원 강퇴', message: `정말 ${targetName}님을 강퇴하시겠습니까?`, destructive: true, longPress: 2000 });
   if (!_ok2) return;
   const { kickGuildMember } = await import('../data.js');
   const ok = await kickGuildMember(guildName, targetId);
@@ -200,7 +200,7 @@ export async function kickMember(guildName, targetId, targetName) {
 
 // 일반 멤버 자진 탈퇴
 export async function leaveGuildFromMembers(guildName) {
-  const _ok3 = await (confirmAction({ title: '길드 탈퇴', message: `${guildName} 길드에서 탈퇴할까요?`, destructive: true, longPress: 2000 }) ?? Promise.resolve(confirm(`${guildName} 길드에서 탈퇴할까요?`)));
+  const _ok3 = await confirmAction({ title: '길드 탈퇴', message: `${guildName} 길드에서 탈퇴할까요?`, destructive: true, longPress: 2000 });
   if (!_ok3) return;
   const { getCurrentUser, saveAccount, setCurrentUser, updateGuildMemberCount } = await import('../data.js');
   const user = getCurrentUser();
@@ -232,7 +232,7 @@ export async function leaderLeaveGuild(guildName) {
 
   if (!members.length) {
     // 혼자 남은 길드장 → 그냥 탈퇴
-    const _ok4 = await (confirmAction({ title: '길드 탈퇴', message: `${guildName}의 마지막 멤버입니다. 탈퇴하면 길드가 비게 됩니다. 탈퇴할까요?`, destructive: true, longPress: 2000 }) ?? Promise.resolve(confirm(`${guildName}의 마지막 멤버입니다. 탈퇴하면 길드가 비게 됩니다. 탈퇴할까요?`)));
+    const _ok4 = await confirmAction({ title: '길드 탈퇴', message: `${guildName}의 마지막 멤버입니다. 탈퇴하면 길드가 비게 됩니다. 탈퇴할까요?`, destructive: true, longPress: 2000 });
     if (!_ok4) return;
     await leaveGuildFromMembers(guildName);
     return;
@@ -258,7 +258,7 @@ export async function leaderLeaveGuild(guildName) {
 
 // 위임 후 탈퇴
 export async function transferAndLeave(guildName, newLeaderId, newLeaderName) {
-  const _ok5 = await (confirmAction({ title: '위임 후 탈퇴', message: `${newLeaderName}님에게 길드장을 위임하고 탈퇴할까요?`, destructive: true, longPress: 2000 }) ?? Promise.resolve(confirm(`${newLeaderName}님에게 길드장을 위임하고 탈퇴할까요?`)));
+  const _ok5 = await confirmAction({ title: '위임 후 탈퇴', message: `${newLeaderName}님에게 길드장을 위임하고 탈퇴할까요?`, destructive: true, longPress: 2000 });
   if (!_ok5) return;
   const { transferGuildLeadership } = await import('../data.js');
   const ok = await transferGuildLeadership(guildName, newLeaderId);
@@ -352,11 +352,11 @@ export async function removeGuildFromModal(name) {
       _st('길드장은 탈퇴 전에 다른 멤버에게 길드장을 위임해주세요.', 3000, 'warning');
       return;
     }
-    const _ok6 = await (confirmAction({ title: '길드 탈퇴', message: `${name} 길드에서 탈퇴할까요?\n길드 데이터는 유지됩니다.`, destructive: true, longPress: 2000 }) ?? Promise.resolve(confirm(`${name} 길드에서 탈퇴할까요?`)));
+    const _ok6 = await confirmAction({ title: '길드 탈퇴', message: `${name} 길드에서 탈퇴할까요?\n길드 데이터는 유지됩니다.`, destructive: true, longPress: 2000 });
     if (!_ok6) return;
   } else {
     // 승인 대기중 → 가입신청 철회
-    const _ok7 = await (confirmAction({ title: '가입신청 철회', message: `${name} 가입신청을 철회할까요?`, destructive: true, longPress: 2000 }) ?? Promise.resolve(confirm(`${name} 가입신청을 철회할까요?`)));
+    const _ok7 = await confirmAction({ title: '가입신청 철회', message: `${name} 가입신청을 철회할까요?`, destructive: true, longPress: 2000 });
     if (!_ok7) return;
 
     // pending은 즉시 Firebase 반영 (저장하기 안 눌러도 적용)
@@ -530,29 +530,62 @@ export async function manageAccountPassword(accountId) {
   const accounts = await getAccountList();
   const account = accounts.find(a => a.id === accountId);
   if (!account) return;
+  const displayName = `${account.lastName || ''}${account.firstName || ''}`.trim() || account.nickname || '계정';
 
   if (account.hasPassword) {
-    // 기존 비밀번호 확인 후 변경/해제
-    const oldPw = prompt(`${account.lastName}${account.firstName} — 현재 비밀번호를 입력하세요`);
+    const oldPw = await promptInput({
+      title: '현재 비밀번호 확인',
+      message: `${displayName} 계정의 현재 비밀번호를 입력하세요.`,
+      placeholder: '현재 비밀번호',
+      inputType: 'password',
+      confirmLabel: '확인',
+    });
     if (oldPw === null) return;
     if (!verifyPassword(account, oldPw)) { showToast('비밀번호가 맞지 않아요', 2500, 'error'); return; }
 
-    const action = confirm('비밀번호를 변경하시겠어요?\n\n확인 = 새 비밀번호 설정\n취소 = 비밀번호 해제');
-    if (action) {
-      const newPw = prompt('새 비밀번호를 입력하세요');
+    const choice = await chooseAction({
+      title: '비밀번호 관리',
+      message: '원하는 작업을 선택하세요.',
+      actions: [
+        { id: 'change', label: '새 비밀번호 설정' },
+        { id: 'remove', label: '비밀번호 해제', variant: 'destructive' },
+      ],
+      cancelLabel: '닫기',
+    });
+    if (!choice) return;
+
+    if (choice === 'change') {
+      const newPw = await promptInput({
+        title: '새 비밀번호 설정',
+        placeholder: '새 비밀번호를 입력하세요',
+        inputType: 'password',
+        confirmLabel: '변경',
+      });
       if (!newPw) return;
       account.passwordHash = hashPassword(newPw);
       await saveAccount(account);
       showToast('비밀번호가 변경되었어요', 2500, 'success');
-    } else {
+    } else if (choice === 'remove') {
+      const confirmed = await confirmAction({
+        title: '비밀번호 해제',
+        message: '비밀번호를 해제하면 이름만으로 로그인할 수 있어요. 계속할까요?',
+        confirmLabel: '해제',
+        destructive: true,
+      });
+      if (!confirmed) return;
       account.hasPassword = false;
       account.passwordHash = null;
       await saveAccount(account);
       showToast('비밀번호가 해제되었어요', 2500, 'success');
     }
   } else {
-    // 비밀번호 새로 설정
-    const newPw = prompt(`${account.lastName}${account.firstName} — 비밀번호를 설정하세요`);
+    const newPw = await promptInput({
+      title: '비밀번호 설정',
+      message: `${displayName} 계정의 비밀번호를 설정하세요.`,
+      placeholder: '새 비밀번호',
+      inputType: 'password',
+      confirmLabel: '설정',
+    });
     if (!newPw) return;
     account.hasPassword = true;
     account.passwordHash = hashPassword(newPw);

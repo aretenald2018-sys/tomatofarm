@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="일일 운동, 식단, 건강을 추적하고 관리하는 개인 대시보드 앱">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<h1 class="tds-sr-only">토마토 키우기</h1>
 
 <!-- ===== Gemini 4-point sparkle (SVG symbol, 전역 재사용) ===== -->
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
@@ -44,8 +45,8 @@
 
       <div class="login-form">
         <div class="u-flex u-gap-2">
-          <input class="login-input u-flex-1" id="login-last-name" placeholder="성" maxlength="5">
-          <input class="login-input u-flex-2" id="login-first-name" placeholder="이름" maxlength="10">
+          <input class="login-input u-flex-1" id="login-last-name" aria-label="성" placeholder="성" maxlength="5">
+          <input class="login-input u-flex-2" id="login-first-name" aria-label="이름" placeholder="이름" maxlength="10">
         </div>
 
         <!-- Admin/Guest 모드 선택 (김태우 전용) -->
@@ -70,7 +71,7 @@
 
         <!-- 비밀번호 (기존 계정 전용) -->
         <div id="login-pw-section" class="u-mt-3" style="display:none;">
-          <input class="login-input" id="login-password" type="password" placeholder="비밀번호" data-login-enter-action="create-account-login">
+          <input class="login-input" id="login-password" aria-label="비밀번호" type="password" placeholder="비밀번호" data-login-enter-action="create-account-login">
         </div>
 
         <div id="login-status" class="u-text-xs u-text-tertiary u-mt-2 login-status"></div>
@@ -90,13 +91,13 @@
 
       <div class="login-form">
         <div class="u-flex u-gap-2">
-          <input class="login-input u-flex-1" id="signup-last-name" placeholder="성" maxlength="5">
-          <input class="login-input u-flex-2" id="signup-first-name" placeholder="이름" maxlength="10">
+          <input class="login-input u-flex-1" id="signup-last-name" aria-label="성" placeholder="성" maxlength="5">
+          <input class="login-input u-flex-2" id="signup-first-name" aria-label="이름" placeholder="이름" maxlength="10">
         </div>
 
         <!-- 별명 (필수) -->
         <div class="u-mt-2">
-          <input class="login-input" id="signup-nickname" placeholder="별명 (이웃에게 보여질 이름, 필수)" maxlength="15">
+          <input class="login-input" id="signup-nickname" aria-label="별명" placeholder="별명 (이웃에게 보여질 이름, 필수)" maxlength="15">
         </div>
 
         <!-- 선택사항 영역 -->
@@ -116,7 +117,7 @@
             </div>
             <div id="signup-guild-field" class="signup-field-reveal" style="display:none;">
               <div class="u-relative">
-                <input class="login-input signup-guild-input" id="signup-guild-input" placeholder="길드 이름을 검색하거나 입력하세요" maxlength="20" autocomplete="off"
+                <input class="login-input signup-guild-input" id="signup-guild-input" aria-label="소속 길드 검색 또는 입력" placeholder="길드 이름을 검색하거나 입력하세요" maxlength="20" autocomplete="off"
                        data-login-guild-prefix="signup" data-login-input-action="search-guilds" data-login-focus-action="search-guilds" data-login-enter-action="add-guild-chip">
                 <div id="signup-guild-suggestions" class="guild-suggest-list" style="display:none;"></div>
               </div>
@@ -136,7 +137,7 @@
               </button>
             </div>
             <div id="signup-pw-field" class="signup-field-reveal" style="display:none;">
-              <input class="login-input" id="signup-new-password" type="password" placeholder="비밀번호">
+              <input class="login-input" id="signup-new-password" aria-label="새 비밀번호" type="password" placeholder="비밀번호">
             </div>
           </div>
         </div>
@@ -158,7 +159,7 @@
 <div class="login-pw-modal" id="login-pw-modal" style="display:none;">
   <div class="login-card login-pw-card">
     <div class="login-subtitle" id="login-pw-modal-name"></div>
-    <input class="login-input login-pw-input" id="login-pw-modal-input" type="password" placeholder="비밀번호를 입력하세요" data-login-enter-action="verify-and-login">
+    <input class="login-input login-pw-input" id="login-pw-modal-input" aria-label="비밀번호" type="password" placeholder="비밀번호를 입력하세요" data-login-enter-action="verify-and-login">
     <div id="login-pw-modal-error" class="login-pw-error" style="display:none;">비밀번호가 맞지 않습니다</div>
     <div class="login-pw-actions">
       <button class="login-btn login-pw-cancel u-flex-1" type="button" data-login-action="close-password-modal">취소</button>
@@ -185,7 +186,7 @@
 <div class="notif-center-backdrop" id="notif-center-backdrop" data-app-action="close-notif-center"></div>
 
 <!-- 하단 탭 네비게이션 -->
-<nav class="bottom-tabs" id="tab-nav">
+<nav class="bottom-tabs" id="tab-nav" aria-label="하단 메뉴">
   <button class="tab-btn active" type="button" data-tab="home" data-app-action="switch-tab">
     <span class="tab-icon nav-icon nav-icon-home" aria-hidden="true"></span><span class="tab-label">홈</span>
   </button>
@@ -310,7 +311,7 @@
     <div class="home-card" id="card-unit-goal">
       <div class="home-card-header">
         <span class="home-card-title">목표 달성</span>
-        <button class="section-title-edit-btn" data-action="home:open-unit-goal-date">설정</button>
+        <button type="button" class="section-title-edit-btn" data-action="home:open-unit-goal-date">설정</button>
       </div>
       <div id="unit-goal-content"></div>
     </div>
@@ -319,13 +320,13 @@
     <div class="home-card" id="card-mini-memo">
       <div class="home-card-header">
         <span class="home-card-title editable-title" id="title-mini_memo">할 일</span>
-        <button class="section-title-edit-btn" data-action="home:edit-section-title" data-action-arg="mini_memo">관리</button>
+        <button type="button" class="section-title-edit-btn" data-action="home:edit-section-title" data-action-arg="mini_memo">관리</button>
       </div>
       <div id="mini-memo-list"></div>
       <div class="mini-memo-add-row">
-        <input class="mini-memo-new-input" id="mini-memo-new-input" placeholder="할 일 추가"
+        <input class="mini-memo-new-input" id="mini-memo-new-input" aria-label="할 일 추가" placeholder="할 일 추가"
           data-keydown-action="home:add-mini-memo-key">
-        <button class="mini-memo-add-btn" data-action="home:add-mini-memo">+</button>
+        <button type="button" class="mini-memo-add-btn" data-action="home:add-mini-memo" aria-label="할 일 추가">+</button>
       </div>
     </div>
 
@@ -333,7 +334,7 @@
     <div class="home-card" id="card-goals">
       <div class="home-card-header">
         <span class="home-card-title editable-title" id="title-goals">목표</span>
-        <button class="section-title-edit-btn" data-action="home:edit-section-title" data-action-arg="goals">관리</button>
+        <button type="button" class="section-title-edit-btn" data-action="home:edit-section-title" data-action-arg="goals">관리</button>
       </div>
       <div id="goals-section"></div>
     </div>
@@ -342,34 +343,34 @@
     <div class="home-card quest-board-card" id="card-quests">
       <div class="home-card-header">
         <span class="home-card-title editable-title" id="title-quests">퀘스트</span>
-        <button class="section-title-edit-btn" data-action="home:edit-section-title" data-action-arg="quests">관리</button>
+        <button type="button" class="section-title-edit-btn" data-action="home:edit-section-title" data-action-arg="quests">관리</button>
       </div>
       <div class="quest-board" id="quest-board">
         <div class="quest-cell" data-type="quarterly" draggable="true">
           <div class="quest-cell-header">
             <span class="quest-cell-title">분기</span>
-            <button class="quest-add-btn" data-action="home:open-quest" data-action-arg="quarterly">+</button>
+            <button type="button" class="quest-add-btn" data-action="home:open-quest" data-action-arg="quarterly">+</button>
           </div>
           <div id="quarterly-quests"></div>
         </div>
         <div class="quest-cell" data-type="monthly" draggable="true">
           <div class="quest-cell-header">
             <span class="quest-cell-title">월간</span>
-            <button class="quest-add-btn" data-action="home:open-quest" data-action-arg="monthly">+</button>
+            <button type="button" class="quest-add-btn" data-action="home:open-quest" data-action-arg="monthly">+</button>
           </div>
           <div id="monthly-quests"></div>
         </div>
         <div class="quest-cell" data-type="weekly" draggable="true">
           <div class="quest-cell-header">
             <span class="quest-cell-title">주간</span>
-            <button class="quest-add-btn" data-action="home:open-quest" data-action-arg="weekly">+</button>
+            <button type="button" class="quest-add-btn" data-action="home:open-quest" data-action-arg="weekly">+</button>
           </div>
           <div id="weekly-quests"></div>
         </div>
         <div class="quest-cell" data-type="daily" draggable="true">
           <div class="quest-cell-header">
             <span class="quest-cell-title">오늘</span>
-            <button class="quest-add-btn" data-action="home:open-quest" data-action-arg="daily">+</button>
+            <button type="button" class="quest-add-btn" data-action="home:open-quest" data-action-arg="daily">+</button>
           </div>
           <div id="daily-quests"></div>
         </div>
@@ -380,7 +381,7 @@
     <div class="home-card" id="card-diet-goal">
       <div class="home-card-header">
         <span class="home-card-title">다이어트</span>
-        <button class="section-title-edit-btn" data-action="diet:open-plan">설정</button>
+        <button type="button" class="section-title-edit-btn" data-action="diet:open-plan">설정</button>
       </div>
       <div id="diet-goal-content"></div>
     </div>
@@ -394,8 +395,8 @@
       </div>
       <div class="tds-segmented" id="lb-segmented" style="margin-bottom:12px;">
         <div class="tds-segmented-indicator" id="lb-seg-indicator"></div>
-        <button class="tds-segmented-item active" data-period="cumulative" data-action="home:switch-leaderboard" data-action-arg="cumulative">누적</button>
-        <button class="tds-segmented-item" data-period="weekly" data-action="home:switch-leaderboard" data-action-arg="weekly">주간</button>
+        <button type="button" class="tds-segmented-item active" data-period="cumulative" data-action="home:switch-leaderboard" data-action-arg="cumulative">누적</button>
+        <button type="button" class="tds-segmented-item" data-period="weekly" data-action="home:switch-leaderboard" data-action-arg="weekly">주간</button>
       </div>
       <div id="leaderboard-content"></div>
     </div>
@@ -404,7 +405,7 @@
     <div class="home-card" id="card-friends">
       <div class="home-card-header">
         <span class="home-card-title">이웃</span>
-        <button class="section-title-edit-btn" data-action="social:open-friend-manager">더보기</button>
+        <button type="button" class="section-title-edit-btn" data-action="social:open-friend-manager">더보기</button>
       </div>
       <div id="friend-notifications" style="display:none;"></div>
       <div id="friend-feed"></div>
@@ -433,12 +434,12 @@
       <!-- 운동 유형 탭 바 (항상 노출) -->
       <div class="wt-type-section" id="wt-type-section">
         <div class="wt-type-tabs" id="wt-type-tabs-bar">
-          <button class="wt-type-tab active" id="wt-chip-gym" data-action="workout:switch-type" data-action-arg="gym">🏋️ 헬스</button>
-          <button class="wt-type-tab" id="wt-chip-running" data-action="workout:switch-type" data-action-arg="running">🏃 런닝/조깅</button>
-          <button class="wt-type-tab" id="wt-chip-cardio" data-action="workout:switch-type" data-action-arg="manual-cardio">🚴 유산소</button>
-          <button class="wt-type-tab" id="wt-chip-cf" data-action="workout:switch-type" data-action-arg="cf">🔥 크로스핏</button>
-          <button class="wt-type-tab" id="wt-chip-stretch" data-action="workout:switch-type" data-action-arg="stretch">🧘 스트레칭</button>
-          <button class="wt-type-tab" id="wt-chip-swimming" data-action="workout:switch-type" data-action-arg="swimming">🏊 수영</button>
+          <button type="button" class="wt-type-tab active" id="wt-chip-gym" data-action="workout:switch-type" data-action-arg="gym">🏋️ 헬스</button>
+          <button type="button" class="wt-type-tab" id="wt-chip-running" data-action="workout:switch-type" data-action-arg="running">🏃 런닝/조깅</button>
+          <button type="button" class="wt-type-tab" id="wt-chip-cardio" data-action="workout:switch-type" data-action-arg="manual-cardio">🚴 유산소</button>
+          <button type="button" class="wt-type-tab" id="wt-chip-cf" data-action="workout:switch-type" data-action-arg="cf">🔥 크로스핏</button>
+          <button type="button" class="wt-type-tab" id="wt-chip-stretch" data-action="workout:switch-type" data-action-arg="stretch">🧘 스트레칭</button>
+          <button type="button" class="wt-type-tab" id="wt-chip-swimming" data-action="workout:switch-type" data-action-arg="swimming">🏊 수영</button>
         </div>
       </div>
 
@@ -475,21 +476,21 @@
           <!-- 컨트롤 영역 (상태별로 토글) -->
           <div class="wt-tbar-ctrls">
             <!-- 쉬는시간 컨트롤 -->
-            <button class="wt-tbar-btn wt-tbar-btn--rest" id="wt-rest-minus-btn" data-action="workout:adjust-rest" data-action-arg="-15" style="display:none" aria-label="15초 줄이기">−15</button>
-            <button class="wt-tbar-btn wt-tbar-btn--rest" id="wt-rest-plus-btn" data-action="workout:adjust-rest" data-action-arg="15" style="display:none" aria-label="15초 늘리기">+15</button>
-            <button class="wt-tbar-btn wt-tbar-btn--rest wt-tbar-btn--skip" id="wt-rest-skip-btn" data-action="workout:skip-rest" style="display:none">건너뛰기</button>
+            <button type="button" class="wt-tbar-btn wt-tbar-btn--rest" id="wt-rest-minus-btn" data-action="workout:adjust-rest" data-action-arg="-15" style="display:none" aria-label="15초 줄이기">−15</button>
+            <button type="button" class="wt-tbar-btn wt-tbar-btn--rest" id="wt-rest-plus-btn" data-action="workout:adjust-rest" data-action-arg="15" style="display:none" aria-label="15초 늘리기">+15</button>
+            <button type="button" class="wt-tbar-btn wt-tbar-btn--rest wt-tbar-btn--skip" id="wt-rest-skip-btn" data-action="workout:skip-rest" style="display:none">건너뛰기</button>
 
             <!-- 운동 컨트롤 -->
-            <button class="wt-tbar-btn" id="wt-timer-pause-btn" data-action="workout:toggle-pause" style="display:none" title="일시정지" aria-label="일시정지">
+            <button type="button" class="wt-tbar-btn" id="wt-timer-pause-btn" data-action="workout:toggle-pause" style="display:none" title="일시정지" aria-label="일시정지">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
             </button>
-            <button class="wt-tbar-btn" id="wt-timer-play-btn" data-action="workout:toggle-pause" style="display:none" title="재개" aria-label="재개">
+            <button type="button" class="wt-tbar-btn" id="wt-timer-play-btn" data-action="workout:toggle-pause" style="display:none" title="재개" aria-label="재개">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
             </button>
-            <button class="wt-tbar-btn" id="wt-timer-reset-btn" data-action="workout:reset-timer" style="display:none" title="초기화" aria-label="초기화">
+            <button type="button" class="wt-tbar-btn" id="wt-timer-reset-btn" data-action="workout:reset-timer" style="display:none" title="초기화" aria-label="초기화">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
             </button>
-            <button class="wt-tbar-cta" id="wt-finish-workout-btn" data-action="workout:finish" style="display:none">끝내기</button>
+            <button type="button" class="wt-tbar-cta" id="wt-finish-workout-btn" data-action="workout:finish" style="display:none">끝내기</button>
           </div>
         </div>
 
@@ -502,11 +503,11 @@
           <div class="ex-header-actions">
             <!-- 맞춤 루틴 모드 CTA (expert 모드 OFF일 때만 expert.js가 채움) -->
             <span id="expert-inline-pill"></span>
-            <button class="ex-add-btn" data-action="workout:open-picker">+ 종목 추가(선택)</button>
+            <button type="button" class="ex-add-btn" data-action="workout:open-picker">+ 종목 추가(선택)</button>
           </div>
         </div>
         <div id="wt-exercise-list" style="margin-top:8px;"></div>
-        <button class="ex-add-bottom-btn" data-action="workout:open-picker">+ 종목 추가(선택)</button>
+        <button type="button" class="ex-add-bottom-btn" data-action="workout:open-picker">+ 종목 추가(선택)</button>
       </div>
 
       <div class="wt-detail-section wt-activity-section" id="wt-cf-section">
@@ -597,9 +598,9 @@
 
       <!-- 메모 + 인증사진 -->
       <div class="wt-detail-section" id="wt-memo-section">
-        <textarea class="memo-input" id="wt-workout-memo" placeholder="운동 메모 (예: 벤치 컨디션 좋았음..)"></textarea>
+        <textarea class="memo-input" id="wt-workout-memo" aria-label="운동 메모" placeholder="운동 메모 (예: 벤치 컨디션 좋았음..)"></textarea>
         <div class="meal-photo-wrap" id="wt-photo-workout" style="margin-top:8px;"></div>
-        <button class="tds-btn tonal md wt-photo-upload-btn" data-action="workout:click-input" data-action-arg="photo-input-workout" style="margin-top:8px;width:100%;">
+        <button type="button" class="tds-btn tonal md wt-photo-upload-btn" data-action="workout:click-input" data-action-arg="photo-input-workout" style="margin-top:8px;width:100%;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           운동 인증사진
         </button>
@@ -609,7 +610,7 @@
 
       <!-- 저장 (자동 저장으로 대체 — 숨김) -->
       <div class="wt-detail-section" id="wt-save-section" style="display:none">
-        <button class="tds-btn fill md" id="wt-save-btn" data-action="workout:save" style="width:100%">저장</button>
+        <button type="button" class="tds-btn fill md" id="wt-save-btn" data-action="workout:save" style="width:100%">저장</button>
       </div>
     </div>
 
@@ -624,17 +625,17 @@
 <!-- ═══ 식단 탭 ═══ -->
 <div id="tab-diet" class="tab-panel">
   <div class="workout-date-nav">
-    <button class="wt-date-nav-btn" data-action="workout:change-date" data-action-arg="-1">◀</button>
+    <button type="button" class="wt-date-nav-btn" data-action="workout:change-date" data-action-arg="-1" aria-label="이전 날짜">◀</button>
     <span id="wt-date-label-diet" class="workout-date-label"></span>
-    <button class="wt-date-nav-btn" data-action="workout:change-date" data-action-arg="1">▶</button>
-    <button id="wt-today-btn-diet" class="wt-today-btn" data-action="workout:today" style="display:none">오늘</button>
+    <button type="button" class="wt-date-nav-btn" data-action="workout:change-date" data-action-arg="1" aria-label="다음 날짜">▶</button>
+    <button type="button" id="wt-today-btn-diet" class="wt-today-btn" data-action="workout:today" style="display:none">오늘</button>
   </div>
   <div class="workout-tab-content">
     <!-- 다이어트 인라인 설정 폼 (미설정 시 표시) -->
     <div id="wt-diet-setup" style="display:none;padding:16px;background:var(--surface);border-radius:16px;border:1px solid var(--border);margin:0 0 12px;">
       <div style="text-align:center;padding:4px 0 20px;">
         <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;">맞춤 식단 목표</div>
-        <div style="font-size:12px;color:#8B95A1;line-height:1.5;">신체 정보를 입력하면 하루 칼로리 목표를 자동 계산해드려요</div>
+        <div style="font-size:12px;color:#6B7684;line-height:1.5;">신체 정보를 입력하면 하루 칼로리 목표를 자동 계산해드려요</div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:14px;">
@@ -643,15 +644,15 @@
           <div>
             <label style="font-size:11px;font-weight:600;color:#4E5968;display:block;margin-bottom:5px;">신장</label>
             <div style="position:relative;">
-              <input id="ds-height" type="number" placeholder="170" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;outline:none;box-sizing:border-box;transition:border-color 0.15s;">
-              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#8B95A1;">cm</span>
+              <input id="ds-height" aria-label="신장(cm)" type="number" placeholder="170" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;box-sizing:border-box;transition:border-color 0.15s;">
+              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6B7684;">cm</span>
             </div>
           </div>
           <div>
             <label style="font-size:11px;font-weight:600;color:#4E5968;display:block;margin-bottom:5px;">연령</label>
             <div style="position:relative;">
-              <input id="ds-age" type="number" placeholder="30" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;outline:none;box-sizing:border-box;transition:border-color 0.15s;">
-              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#8B95A1;">세</span>
+              <input id="ds-age" aria-label="연령(세)" type="number" placeholder="30" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;box-sizing:border-box;transition:border-color 0.15s;">
+              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6B7684;">세</span>
             </div>
           </div>
         </div>
@@ -660,15 +661,15 @@
           <div>
             <label style="font-size:11px;font-weight:600;color:#4E5968;display:block;margin-bottom:5px;">현재 체중</label>
             <div style="position:relative;">
-              <input id="ds-weight" type="number" step="0.1" placeholder="75" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;outline:none;box-sizing:border-box;transition:border-color 0.15s;">
-              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#8B95A1;">kg</span>
+              <input id="ds-weight" aria-label="현재 체중(kg)" type="number" step="0.1" placeholder="75" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;box-sizing:border-box;transition:border-color 0.15s;">
+              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6B7684;">kg</span>
             </div>
           </div>
           <div>
             <label style="font-size:11px;font-weight:600;color:#4E5968;display:block;margin-bottom:5px;">목표 체중</label>
             <div style="position:relative;">
-              <input id="ds-target-weight" type="number" step="0.1" placeholder="68" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;outline:none;box-sizing:border-box;transition:border-color 0.15s;">
-              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#8B95A1;">kg</span>
+              <input id="ds-target-weight" aria-label="목표 체중(kg)" type="number" step="0.1" placeholder="68" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:15px;color:#191F28;background:#fff;box-sizing:border-box;transition:border-color 0.15s;">
+              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6B7684;">kg</span>
             </div>
           </div>
         </div>
@@ -677,33 +678,33 @@
         <div style="border-top:1px solid #F2F4F6;padding-top:14px;">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
             <span style="font-size:11px;font-weight:600;color:#4E5968;">체지방률</span>
-            <span style="font-size:10px;color:#8B95A1;background:#F2F4F6;padding:2px 6px;border-radius:4px;">선택</span>
+            <span style="font-size:10px;color:#6B7684;background:#F2F4F6;padding:2px 6px;border-radius:4px;">선택</span>
           </div>
-          <div style="font-size:11px;color:#8B95A1;margin-bottom:8px;line-height:1.5;">입력하지 않아도 체중·신장·연령 기반 추정치가 자동 적용돼요.<br><span style="color:#fa342c;">직접 입력하면 다이어트 기간과 칼로리를 더 정확하게 계산</span>할 수 있어요.</div>
+          <div style="font-size:11px;color:#6B7684;margin-bottom:8px;line-height:1.5;">입력하지 않아도 체중·신장·연령 기반 추정치가 자동 적용돼요.<br><span style="color:#D9261E;">직접 입력하면 다이어트 기간과 칼로리를 더 정확하게 계산</span>할 수 있어요.</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div style="position:relative;">
-              <input id="ds-bodyfat" type="number" step="0.1" placeholder="자동 추정" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:14px;color:#191F28;background:#FAFBFC;outline:none;box-sizing:border-box;transition:border-color 0.15s;">
-              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#8B95A1;">%</span>
+              <input id="ds-bodyfat" aria-label="현재 체지방률(%)" type="number" step="0.1" placeholder="자동 추정" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:14px;color:#191F28;background:#FAFBFC;box-sizing:border-box;transition:border-color 0.15s;">
+              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6B7684;">%</span>
             </div>
             <div style="position:relative;">
-              <input id="ds-target-bf" type="number" step="0.1" placeholder="자동 추정" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:14px;color:#191F28;background:#FAFBFC;outline:none;box-sizing:border-box;transition:border-color 0.15s;">
-              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#8B95A1;">%</span>
+              <input id="ds-target-bf" aria-label="목표 체지방률(%)" type="number" step="0.1" placeholder="자동 추정" style="width:100%;padding:11px 36px 11px 14px;border:1.5px solid #E5E8EB;border-radius:10px;font-size:14px;color:#191F28;background:#FAFBFC;box-sizing:border-box;transition:border-color 0.15s;">
+              <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#6B7684;">%</span>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:#8B95A1;margin-top:4px;padding:0 2px;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#6B7684;margin-top:4px;padding:0 2px;">
             <span>현재 체지방률</span><span>목표 체지방률</span>
           </div>
         </div>
       </div>
 
-      <button id="ds-submit-btn" data-action="diet:submit-setup" style="width:100%;padding:14px;border:none;border-radius:12px;background:#fa342c;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:18px;transition:all 0.2s;">시작하기</button>
+      <button type="button" id="ds-submit-btn" data-action="diet:submit-setup" style="width:100%;padding:14px;border:none;border-radius:12px;background:#D9261E;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:18px;transition:all 0.2s;">시작하기</button>
     </div>
 
     <!-- 오늘의 칼로리 (최상단) -->
     <div class="sheet-section" id="wt-calorie-tracker" style="display:none">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <div class="sheet-section-label">오늘의 칼로리</div>
-        <button data-action="diet:open-plan" style="padding:4px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-secondary);font-size:11px;font-weight:500;cursor:pointer;">설정</button>
+        <button type="button" data-action="diet:open-plan" style="padding:4px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-secondary);font-size:11px;font-weight:500;cursor:pointer;">설정</button>
       </div>
       <div class="cal-tracker-header">
         <span id="wt-day-type-badge" class="cal-day-type"></span>
@@ -731,15 +732,15 @@
           <div class="diet-toss-header" data-action="diet:toggle-row">
             <span class="diet-toss-icon">☀️</span>
             <div class="diet-toss-title"><span class="diet-toss-label">아침</span><span class="diet-toss-kcal" id="diet-toss-kcal-breakfast"></span></div>
-            <button class="meal-ai-btn" title="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-breakfast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
-            <button class="meal-cam-btn" title="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-breakfast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            <button type="button" class="meal-ai-btn" title="AI로 영양성분 추정" aria-label="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-breakfast"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
+            <button type="button" class="meal-cam-btn" title="음식 사진 첨부" aria-label="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-breakfast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
             <span class="diet-toss-chevron">›</span>
           </div>
           <div class="diet-toss-body">
             <div class="diet-meal-actions">
               <button class="diet-add-btn" type="button" data-action="diet:add-food" data-meal="breakfast">+ 음식 추가</button>
               <button class="diet-gemini-btn" type="button" data-action="diet:gemini-search" data-meal="breakfast">✨ Gemini 검색</button>
-              <button class="diet-skip-btn" id="wt-breakfast-skipped" data-action="diet:skip-meal" data-action-arg="breakfast">안 먹었어요</button>
+              <button type="button" class="diet-skip-btn" id="wt-breakfast-skipped" data-action="diet:skip-meal" data-action-arg="breakfast">안 먹었어요</button>
             </div>
             <div class="meal-content-row" id="wt-meal-content-breakfast">
               <div class="meal-food-list" id="wt-foods-breakfast"></div>
@@ -756,15 +757,15 @@
           <div class="diet-toss-header" data-action="diet:toggle-row">
             <span class="diet-toss-icon">🌤️</span>
             <div class="diet-toss-title"><span class="diet-toss-label">점심</span><span class="diet-toss-kcal" id="diet-toss-kcal-lunch"></span></div>
-            <button class="meal-ai-btn" title="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-lunch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
-            <button class="meal-cam-btn" title="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-lunch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            <button type="button" class="meal-ai-btn" title="AI로 영양성분 추정" aria-label="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-lunch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
+            <button type="button" class="meal-cam-btn" title="음식 사진 첨부" aria-label="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-lunch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
             <span class="diet-toss-chevron">›</span>
           </div>
           <div class="diet-toss-body">
             <div class="diet-meal-actions">
               <button class="diet-add-btn" type="button" data-action="diet:add-food" data-meal="lunch">+ 음식 추가</button>
               <button class="diet-gemini-btn" type="button" data-action="diet:gemini-search" data-meal="lunch">✨ Gemini 검색</button>
-              <button class="diet-skip-btn" id="wt-lunch-skipped" data-action="diet:skip-meal" data-action-arg="lunch">안 먹었어요</button>
+              <button type="button" class="diet-skip-btn" id="wt-lunch-skipped" data-action="diet:skip-meal" data-action-arg="lunch">안 먹었어요</button>
             </div>
             <div class="meal-content-row" id="wt-meal-content-lunch">
               <div class="meal-food-list" id="wt-foods-lunch"></div>
@@ -781,15 +782,15 @@
           <div class="diet-toss-header" data-action="diet:toggle-row">
             <span class="diet-toss-icon">🌙</span>
             <div class="diet-toss-title"><span class="diet-toss-label">저녁</span><span class="diet-toss-kcal" id="diet-toss-kcal-dinner"></span></div>
-            <button class="meal-ai-btn" title="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-dinner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
-            <button class="meal-cam-btn" title="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-dinner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            <button type="button" class="meal-ai-btn" title="AI로 영양성분 추정" aria-label="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-dinner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
+            <button type="button" class="meal-cam-btn" title="음식 사진 첨부" aria-label="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-dinner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
             <span class="diet-toss-chevron">›</span>
           </div>
           <div class="diet-toss-body">
             <div class="diet-meal-actions">
               <button class="diet-add-btn" type="button" data-action="diet:add-food" data-meal="dinner">+ 음식 추가</button>
               <button class="diet-gemini-btn" type="button" data-action="diet:gemini-search" data-meal="dinner">✨ Gemini 검색</button>
-              <button class="diet-skip-btn" id="wt-dinner-skipped" data-action="diet:skip-meal" data-action-arg="dinner">안 먹었어요</button>
+              <button type="button" class="diet-skip-btn" id="wt-dinner-skipped" data-action="diet:skip-meal" data-action-arg="dinner">안 먹었어요</button>
             </div>
             <div class="meal-content-row" id="wt-meal-content-dinner">
               <div class="meal-food-list" id="wt-foods-dinner"></div>
@@ -806,8 +807,8 @@
           <div class="diet-toss-header" data-action="diet:toggle-row">
             <span class="diet-toss-icon">🍪</span>
             <div class="diet-toss-title"><span class="diet-toss-label">간식</span><span class="diet-toss-kcal" id="diet-toss-kcal-snack"></span></div>
-            <button class="meal-ai-btn" title="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-snack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
-            <button class="meal-cam-btn" title="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-snack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            <button type="button" class="meal-ai-btn" title="AI로 영양성분 추정" aria-label="AI로 영양성분 추정" data-action="diet:click-input" data-action-arg="ai-photo-input-snack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.09 4.26L18.8 7 15.4 10.29l.8 4.63L12 12.77l-4.2 2.15.8-4.63L5.2 7l4.71-.74L12 2z"/><path d="M19 13l.75 2.5L22 16l-2.25.5L19 19l-.75-2.5L16 16l2.25-.5z"/></svg><span class="meal-ai-btn-label">AI</span></button>
+            <button type="button" class="meal-cam-btn" title="음식 사진 첨부" aria-label="음식 사진 첨부" data-action="diet:click-input" data-action-arg="photo-input-snack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
             <span class="diet-toss-chevron">›</span>
           </div>
           <div class="diet-toss-body">
@@ -820,7 +821,7 @@
             </div>
             <input type="file" id="photo-input-snack" accept="image/*" style="display:none" data-change-action="diet:upload-photo" data-action-arg="snack">
             <input type="file" id="ai-photo-input-snack" accept="image/*" style="display:none" data-change-action="diet:upload-photo-ai" data-action-arg="snack">
-            <input class="diet-meal-input" id="wt-meal-snack" placeholder="메모 (선택)">
+            <input class="diet-meal-input" id="wt-meal-snack" aria-label="간식 메모" placeholder="메모 (선택)">
             <div class="diet-result" id="wt-result-snack"></div>
           </div>
         </div>
@@ -856,7 +857,7 @@
 <div id="tab-cooking" class="tab-panel">
   <div class="wine-tab-header">
     <span class="wine-tab-title">🍳 요리 경험 기록</span>
-    <button class="wine-add-btn" data-action="cooking:open">+ 기록 추가</button>
+    <button type="button" class="wine-add-btn" data-action="cooking:open">+ 기록 추가</button>
   </div>
   <div id="cooking-list" class="cooking-list"></div>
 </div>

@@ -615,7 +615,15 @@ export async function editFriendNickname(friendId) {
   if (!acc) { showToast('계정을 찾을 수 없어요', 2500, 'error'); return; }
   const realName = acc.lastName + acc.firstName.replace(/\(.*\)/, '');
   const current = acc.nickname || realName;
-  const newNick = prompt(`${realName}의 별명을 입력하세요`, current === realName ? '' : current);
+  const { promptInput } = await import('../utils/confirm-modal.js');
+  const newNick = await promptInput({
+    title: '이웃 별명 변경',
+    message: `${realName}님의 별명을 입력하세요.`,
+    placeholder: '별명 (비워두면 실명 사용)',
+    defaultValue: current === realName ? '' : current,
+    maxLength: 15,
+    confirmLabel: '저장',
+  });
   if (newNick === null) return;
   acc.nickname = newNick.trim() || realName;
   await saveAccount(acc);

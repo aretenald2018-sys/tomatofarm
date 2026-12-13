@@ -165,3 +165,183 @@ function _escape(s) {
 // ── 전역 노출 (HTML onclick 에서 쓰기 위함) ────────────────────
 if (typeof window !== 'undefined') {
 }
+
+/**
+ * 커스텀 입력 모달 (브라우저 기본 prompt() 대체).
+ * inputType === 'password'일 때 마스킹 및 표시/숨김 토글을 제공한다.
+ * 취소/ESC/백드롭 시 null 반환.
+ */
+export function promptInput(opts = {}) {
+  const {
+    title = '입력',
+    message = '',
+    placeholder = '',
+    defaultValue = '',
+    inputType = 'text',
+    maxLength = 0,
+    confirmLabel = '확인',
+    cancelLabel = '취소',
+  } = opts;
+
+  return new Promise((resolve) => {
+    const modalId = `prompt-modal-${++_confirmModalSequence}`;
+    const isPassword = inputType === 'password';
+    const overlay = document.createElement('div');
+    overlay.id = modalId;
+    overlay.className = 'tds-modal-overlay confirm-modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML = `
+      <div class="tds-modal-sheet" role="document">
+        <div class="tds-modal-handle"></div>
+        <div class="tds-modal-content">
+          <h2 class="tds-modal-title">${_escape(title)}</h2>
+          ${message ? `<p class="confirm-modal-message">${_escape(message).replace(/\n/g, '<br/>')}</p>` : ''}
+          <div class="prompt-modal-field">
+            <input
+              type="${isPassword ? 'password' : _escape(inputType)}"
+              class="prompt-modal-input"
+              placeholder="${_escape(placeholder)}"
+              value="${_escape(defaultValue)}"
+              ${maxLength > 0 ? `maxlength="${Number(maxLength)}"` : ''}
+              autocomplete="${isPassword ? 'current-password' : 'off'}"
+              aria-label="${_escape(title)}"
+            />
+            ${isPassword ? '<button type="button" class="prompt-modal-pw-toggle" aria-label="비밀번호 표시" aria-pressed="false">보기</button>' : ''}
+          </div>
+          <div class="confirm-modal-actions">
+            <button type="button" class="tds-btn secondary confirm-modal-cancel" data-prompt-role="cancel">${_escape(cancelLabel)}</button>
+            <button type="button" class="tds-btn confirm-modal-confirm" data-prompt-role="confirm">${_escape(confirmLabel)}</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    openModal(modalId);
+
+    const inputEl = overlay.querySelector('.prompt-modal-input');
+    const cancelBtn = overlay.querySelector('[data-prompt-role="cancel"]');
+    const confirmBtn = overlay.querySelector('[data-prompt-role="confirm"]');
+    const toggleBtn = overlay.querySelector('.prompt-modal-pw-toggle');
+
+    if (toggleBtn && inputEl) {
+      toggleBtn.addEventListener('click', () => {
+        const show = inputEl.type === 'password';
+        inputEl.type = show ? 'text' : 'password';
+        toggleBtn.textContent = show ? '숨김' : '보기';
+        toggleBtn.setAttribute('aria-pressed', String(show));
+        toggleBtn.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시');
+      });
+    }
+
+    let settled = false;
+    const cleanup = (value) => {
+      if (settled) return;
+      settled = true;
+      closeModal(modalId);
+      document.removeEventListener('keydown', onKey, true);
+      setTimeout(() => overlay.remove(), 150);
+      resolve(value);
+    };
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) cleanup(null);
+    });
+    cancelBtn.addEventListener('click', () => cleanup(null));
+    confirmBtn.addEventListener('click', () => cleanup(inputEl ? inputEl.value : ''));
+    inputEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        cleanup(inputEl.value);
+      }
+    });
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        cleanup(null);
+      }
+    };
+    document.addEventListener('keydown', onKey, true);
+
+    setTimeout(() => {
+      try {
+        inputEl?.focus();
+        inputEl?.select?.();
+      } catch {}
+    }, 50);
+  });
+}
+
+/**
+ * 다중 선택 모달 — 취소 버튼이 파괴적 동작으로 오동작하지 않도록 명시적 선택지 제공.
+ * @returns {Promise<string | null>} 선택한 action.id 또는 취소 시 null
+ */
+export function chooseAction(opts = {}) {
+  const {
+    title = '선택',
+    message = '',
+    actions = [],
+    cancelLabel = '취소',
+  } = opts;
+
+  return new Promise((resolve) => {
+    const modalId = `choice-modal-${++_confirmModalSequence}`;
+    const overlay = document.createElement('div');
+    overlay.id = modalId;
+    overlay.className = 'tds-modal-overlay confirm-modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    const actionBtnsHtml = actions.map((act) => {
+      const cls = act.variant === 'destructive' ? 'tds-btn destructive' : act.variant === 'secondary' ? 'tds-btn secondary' : 'tds-btn';
+      return `<button type="button" class="${cls} choice-modal-btn" data-choice-id="${_escape(act.id)}">${_escape(act.label)}</button>`;
+    }).join('');
+    overlay.innerHTML = `
+      <div class="tds-modal-sheet" role="document">
+        <div class="tds-modal-handle"></div>
+        <div class="tds-modal-content">
+          <h2 class="tds-modal-title">${_escape(title)}</h2>
+          ${message ? `<p class="confirm-modal-message">${_escape(message).replace(/\n/g, '<br/>')}</p>` : ''}
+          <div class="choice-modal-actions">
+            ${actionBtnsHtml}
+            <button type="button" class="tds-btn secondary choice-modal-btn" data-choice-cancel="true">${_escape(cancelLabel)}</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    openModal(modalId);
+
+    let settled = false;
+    const cleanup = (result) => {
+      if (settled) return;
+      settled = true;
+      closeModal(modalId);
+      document.removeEventListener('keydown', onKey, true);
+      setTimeout(() => overlay.remove(), 150);
+      resolve(result);
+    };
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) cleanup(null);
+    });
+    overlay.querySelector('[data-choice-cancel]')?.addEventListener('click', () => cleanup(null));
+    overlay.querySelectorAll('[data-choice-id]').forEach((btn) => {
+      btn.addEventListener('click', () => cleanup(btn.dataset.choiceId || null));
+    });
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        cleanup(null);
+      }
+    };
+    document.addEventListener('keydown', onKey, true);
+
+    setTimeout(() => {
+      try {
+        overlay.querySelector('[data-choice-cancel]')?.focus();
+      } catch {}
+    }, 50);
+  });
+}

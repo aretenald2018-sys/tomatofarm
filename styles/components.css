@@ -894,10 +894,12 @@ body {
 /* TDS Mobile Menu — height 60px */
 .bottom-tabs {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-  height: 60px; background: var(--surface);
+  height: calc(60px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
   border-top: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-around;
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
 }
 .tab-nav { display: none; } /* 기존 상단 탭 숨김 */
 .tab-btn {
@@ -961,7 +963,7 @@ body {
   display: none; position: relative; overflow-x: hidden; overflow-y: visible;
   width: 100%; max-width: 100vw;
   padding-top: 0;
-  padding-bottom: 60px; /* bottom-tabs 높이 */
+  padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); /* bottom-tabs 높이 + 안전영역 */
   min-height: 100dvh;
 }
 .tab-panel.active { display: block; }
