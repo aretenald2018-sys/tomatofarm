@@ -94,24 +94,8 @@ export function initSwipeNavigation() {
       || !!target?.closest?.('.modal, .modal-backdrop, .modal-overlay, .sheet-overlay');
   }
 
-  function hasHorizontalScrollableAncestor(target) {
-    let el = target?.nodeType === 1 ? target : target?.parentElement;
-    while (el && el !== document.body && el !== document.documentElement) {
-      if (el.scrollWidth > el.clientWidth + 2) {
-        const ox = window.getComputedStyle?.(el)?.overflowX || '';
-        if (ox === 'auto' || ox === 'scroll') return true;
-      }
-      el = el.parentElement;
-    }
-    return false;
-  }
-
   function isSwipeNavigationLocked(target = null) {
-    if (!target) return false;
-    if (target.closest?.('[data-swipe-nav-lock], .diet-frequent-food-carousel, .diet-frequent-food-options, .wt-type-tabs, #wt-type-tabs-bar, .stats-analysis-periods, .home-chat-tabs, input, select')) {
-      return true;
-    }
-    return hasHorizontalScrollableAncestor(target);
+    return !!target?.closest?.('[data-swipe-nav-lock], .diet-frequent-food-carousel, .diet-frequent-food-options');
   }
 
   document.body.addEventListener('touchstart', e => {
@@ -252,7 +236,6 @@ const ALL_CONFIGURABLE_TABS = [
   { id: 'home',     icon: 'home', label: '홈',      fixed: true },
   { id: 'diet',     icon: 'diet', label: '식단' },
   { id: 'workout',  icon: 'workout', label: '운동' },
-  { id: 'calendar', icon: 'calendar', label: '캘린더' },
   { id: 'stats',    icon: 'stats', label: '통계' },
 ];
 

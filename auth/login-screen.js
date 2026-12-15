@@ -526,14 +526,7 @@ export async function openNicknameEdit() {
   const { getCurrentUser, saveAccount, setCurrentUser } = await import('../data.js');
   const user = getCurrentUser();
   if (!user) return;
-  const { promptInput } = await import('../utils/confirm-modal.js');
-  const newNick = await promptInput({
-    title: '별명 변경',
-    placeholder: '새 별명을 입력하세요',
-    defaultValue: user.nickname || '',
-    maxLength: 15,
-    confirmLabel: '저장',
-  });
+  const newNick = prompt('새 별명을 입력하세요', user.nickname || '');
   if (newNick === null || !newNick.trim()) return;
   user.nickname = newNick.trim();
   await saveAccount(user);

@@ -5,13 +5,8 @@ export function showToast(message, duration = 2500, type = 'default', opts = nul
   toast.id = 'tds-toast';
   toast.className = 'tds-toast';
   toast.dataset.type = type;
-  const isUrgent = type === 'error' || type === 'warning';
-  toast.setAttribute('role', isUrgent ? 'alert' : 'status');
-  toast.setAttribute('aria-live', isUrgent ? 'assertive' : 'polite');
-  toast.setAttribute('aria-atomic', 'true');
   const icons = { success: '✓ ', error: '✕ ', warning: '⚠ ', info: 'ℹ ', default: '' };
   const hasAction = opts && typeof opts.action === 'string' && typeof opts.onAction === 'function';
-  const effectiveDuration = hasAction ? Math.max(duration, 5000) : duration;
 
   if (hasAction) {
     toast.classList.add('has-action');
@@ -40,7 +35,7 @@ export function showToast(message, duration = 2500, type = 'default', opts = nul
   setTimeout(() => {
     toast.classList.remove('show');
     setTimeout(() => toast.remove(), 300);
-  }, effectiveDuration);
+  }, duration);
   try {
     if (type === 'success') window.haptic?.medium?.();
     else if (type === 'error' || type === 'warning') window.haptic?.light?.();
@@ -53,16 +48,7 @@ export function showCenterToast(message, duration = 1800) {
   const toast = document.createElement('div');
   toast.id = 'tds-center-toast';
   toast.className = 'tds-center-toast';
-  toast.setAttribute('role', 'status');
-  toast.setAttribute('aria-live', 'polite');
-  toast.setAttribute('aria-atomic', 'true');
-  const iconSpan = document.createElement('span');
-  iconSpan.className = 'tds-center-toast-icon';
-  iconSpan.setAttribute('aria-hidden', 'true');
-  iconSpan.textContent = '✓';
-  const msgSpan = document.createElement('span');
-  msgSpan.textContent = String(message ?? '');
-  toast.append(iconSpan, msgSpan);
+  toast.innerHTML = `<span class="tds-center-toast-icon">✓</span><span>${message}</span>`;
   document.body.appendChild(toast);
   requestAnimationFrame(() => toast.classList.add('show'));
   setTimeout(() => {

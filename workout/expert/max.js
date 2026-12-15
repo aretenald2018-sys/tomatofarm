@@ -3205,8 +3205,7 @@ async function _removeBenchmarksFromMaxCycle(predicate) {
 
 export async function deleteMaxEquipmentFromPool(poolId) {
   if (!poolId) return;
-  const { confirmSimple } = await import('../../utils/confirm-modal.js');
-  if (!(await confirmSimple('이 헬스장 전용 기구를 삭제할까요? 삭제하면 이 기구는 추천 후보에서 빠집니다.', { destructive: true }))) return;
+  if (!window.confirm('이 헬스장 전용 기구를 삭제할까요? 삭제하면 이 기구는 추천 후보에서 빠집니다.')) return;
   const gymId = _currentEquipmentModalGymId();
   const pool = await import('../../data/data-equipment-pool.js');
   await pool.deleteEquipment(poolId);
